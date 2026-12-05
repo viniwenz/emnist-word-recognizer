@@ -1,0 +1,66 @@
+# PLAN.md
+
+Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
+
+## Fase 0. Setup
+- [ ] `pyproject.toml` com extras `train` e `app`, grupo `dev`
+- [ ] `uv sync --all-extras` funcionando
+- [ ] Estrutura `src/emnist_ocr/`, `app/`, `notebooks/`, `models/`, `reports/`, `tests/`
+- [ ] `config.py` com paths e constantes
+- [ ] `Makefile` com alvos: `setup`, `lint`, `test`, `train`, `evaluate`, `export`, `app`, `deploy`
+- [ ] `uv run pytest` roda (mesmo sem testes)
+
+## Fase 1. Smoke test do export
+- [ ] Construir a CNN do enunciado sem treinar
+- [ ] Exportar para ONNX
+- [ ] Comparar saída Keras vs `onnxruntime` no mesmo input (diferença < 1e-5)
+- [ ] Se falhar: decidir migração para PyTorch e atualizar `CLAUDE.md`
+
+## Fase 2. Dados
+- [ ] `data.py`: carregar EMNIST Balanced (train/test), corrigir orientação, normalizar
+- [ ] Mapeamento índice -> caractere (47 classes) em `config.py` ou `classes.json`
+- [ ] Notebook: grade de amostras por classe, distribuição das classes
+
+## Fase 3. Baseline
+- [ ] `model.py`: arquitetura do enunciado (`baseline`)
+- [ ] `train.py`: treino com validação, early stopping, salva `models/baseline.keras`
+- [ ] Notebook: curvas de loss/accuracy
+- [ ] Accuracy de teste registrada (esperado ~87-88%)
+
+## Fase 4. Avaliação
+- [ ] `evaluate.py`: accuracy, precision/recall (macro e por classe), matriz de confusão
+- [ ] Top-N pares de classes mais confundidos
+- [ ] Notebook: matriz 47x47, tabela de pares, exemplos de erros
+- [ ] Respostas às perguntas (1) e (2) em markdown
+
+## Fase 5. Modelo melhorado (opcional)
+- [ ] `improved`: ReLU, BatchNorm, Dropout
+- [ ] Data augmentation leve (rotação, shift, zoom, espessura)
+- [ ] Comparação baseline vs improved no notebook
+- [ ] Escolher modelo final
+
+## Fase 6. Inferência
+- [ ] `export.py`: modelo final -> `models/model.onnx` + `models/classes.json`
+- [ ] `preprocess.py`: canvas RGBA -> máscara -> crop -> 28x28 estilo EMNIST
+- [ ] `segment.py`: contornos, filtro de ruído, merge de boxes sobrepostas, ordenação
+- [ ] `predictor.py`: carregar ONNX, prever lote de letras, top-k, palavra
+- [ ] Testes com palavras sintéticas montadas a partir de letras do EMNIST
+- [ ] Notebook: demo do pipeline em imagens de palavras
+
+## Fase 7. App
+- [ ] `app/app.py`: Sketchpad, botão, palavra, recortes por letra, top-3 por letra
+- [ ] Placeholder `@spaces.GPU` (exigência do ZeroGPU)
+- [ ] Instrução na UI: letras separadas, letra de forma
+- [ ] Roda local com `make app`
+
+## Fase 8. Deploy
+- [ ] `make deploy`: monta pasta temporária (app.py, requirements.txt, pacote de inferência,
+      models/) e roda `hf upload --delete`
+- [ ] Testar em aba anônima
+- [ ] GitHub Action de deploy com secret `HF_TOKEN`
+
+## Fase 9. Entrega
+- [ ] README: objetivo, resultados, como reproduzir, links (GitHub, Space)
+- [ ] Notebook executado do zero com outputs salvos
+- [ ] GIF da app
+- [ ] Checklist do enunciado revisado

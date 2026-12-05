@@ -1,0 +1,115 @@
+# CLAUDE.md
+
+Contexto e regras para o Claude Code neste repositório. O progresso fica em `PLAN.md`.
+
+## Objetivo
+
+Desafio Final do Bootcamp Arquiteto de Deep Learning (XP Educação, Prof. Pedro Calais).
+POC de reconhecimento de palavras manuscritas: o usuário desenha uma palavra num canvas,
+a app segmenta as letras com OpenCV, classifica cada uma com uma CNN treinada no EMNIST
+e reconstrói a palavra.
+
+Entrega:
+1. Notebook `.ipynb` executado (outputs salvos) com treino, avaliação e análise.
+2. Link público de um Hugging Face Space com a app Gradio. O professor testa sem login.
+
+Requisitos do enunciado:
+- Dataset EMNIST, split **Balanced (47 classes)**.
+- CNN de referência (do enunciado, em Keras): Conv(32,5x5,tanh) → MaxPool → Conv(48,5x5,tanh)
+  → MaxPool → Conv(64,5x5,tanh) → Flatten → Dense(512,tanh) → Dense(84,tanh) → Dense(47,softmax).
+  Todas as convs com `padding='same'`.
+- Avaliar: accuracy, precision, recall, matriz de confusão.
+- Responder no notebook: (1) quais letras apresentam maior confusão; (2) hipóteses que explicam.
+- App: canvas para escrita, botão de reconhecer, palavra identificada, probabilidades (opcional).
+- Segmentação com OpenCV (threshold, findContours, boundingRect, ordenação por x).
+
+O framework não é exigido. Usamos Keras para manter a arquitetura do enunciado literal.
+
+## Decisões de arquitetura
+
+- **Treino em Keras, inferência em ONNX.** O modelo treinado é exportado para `models/model.onnx`
+  e rodado com `onnxruntime` na CPU. O deploy não depende de TensorFlow.
+- **Fronteira treino/inferência.** Módulos de inferência (`preprocess`, `segment`, `predictor`)
+  só podem importar `numpy`, `cv2`, `onnxruntime` e stdlib. Nunca TensorFlow/Keras.
+- **Mesmo pré-processamento em todo lugar.** Notebook, testes e app usam as funções do pacote
+  `emnist_ocr`. Nada de copiar lógica para o notebook ou para `app.py`.
+- **GitHub é a fonte de verdade.** O Space recebe só o necessário para a app, via `make deploy`
+  (`hf upload`). Nunca editar o Space manualmente.
+
+## Infra validada (Hugging Face)
+
+- Space: `viniwenz/emnist-word-recognizer`, SDK Gradio, hardware **ZeroGPU** (CPU Basic e Docker
+  exigem plano pago desde 2026; ZeroGPU é a opção grátis disponível).
+- **ZeroGPU exige ao menos uma função com `@spaces.GPU` no startup**, senão o container cai com
+  "No @spaces.GPU function detected during startup". Usamos uma função placeholder decorada que
+  nunca é chamada. A inferência roda em CPU para não consumir quota de GPU (visitante sem login
+  tem ~2 min/dia de GPU).
+- `spaces`, `gradio` e `torch` já vêm instalados no ambiente ZeroGPU.
+- Canvas (`gr.Sketchpad(type="numpy")`): `editor["composite"]` chega como **800x800 RGBA, uint8,
+  fundo branco opaco** (alpha = 255 em tudo). Detectar tinta pelo RGB/gray, nunca pelo alpha.
+  Traço padrão é grosso, o que ajuda no downscale para 28x28.
+- Deploy: `hf upload viniwenz/emnist-word-recognizer <pasta> . --repo-type=space`
+  (CLI `hf` já autenticado na máquina). Usar `--delete` para remover arquivos antigos.
+- Plano B se o HF fechar a brecha do ZeroGPU: Static Space com canvas JS + `onnxruntime-web`.
+
+## Armadilhas conhecidas
+
+1. **Orientação do EMNIST**: imagens vêm transpostas. Corrigir no carregamento e conferir com
+   uma grade de amostras antes de treinar.
+2. **Paridade de pré-processamento**: não usar `cv2.resize(crop, (28,28))` direto (distorce `i`,
+   `l`, `1`). Recortar, preservar proporção cabendo em ~20x20, centralizar por centro de massa
+   num quadro 28x28, normalizar para [0,1]. Fundo preto, traço branco, como no EMNIST.
+3. **Espessura do traço**: depois do downscale o traço deve parecer com o do EMNIST.
+   Se necessário, dilatar/erodir antes do resize.
+4. **Letras com mais de um contorno** (`i`, `j`): `RETR_EXTERNAL` gera contornos separados.
+   Juntar boxes que se sobrepõem no eixo x. Filtrar ruído por área mínima.
+5. **Classes fundidas no Balanced**: c/C, i/I, j/J, k/K, l/L, m/M, o/O, p/P, s/S, u/U, v/V,
+   w/W, x/X, y/Y, z/Z viram uma classe só. A palavra reconstruída mistura caixas; normalizar
+   para minúsculo na saída e explicar no README.
+6. **Letra cursiva/ligada** não segmenta por contorno. A UI deve instruir a escrever letras
+   separadas. É uma POC.
+7. **Export ONNX**: `tf2onnx` costuma atrasar em relação ao TensorFlow. Validar o export com
+   modelo não treinado antes de treinar (Fase 1). Se quebrar, migrar para PyTorch nessa fase.
+
+## Estrutura
+
+```
+src/emnist_ocr/
+  config.py      paths, IMG_SIZE, seed, mapeamento de classes        (sem deps pesadas)
+  data.py        carregar EMNIST, corrigir orientação                [treino]
+  model.py       arquiteturas Keras (baseline, improved)             [treino]
+  train.py       treino, salva models/<nome>.keras                   [treino]
+  evaluate.py    métricas, matriz, pares mais confundidos            [treino]
+  export.py      keras -> onnx + classes.json                        [treino]
+  preprocess.py  canvas -> máscara -> 28x28 estilo EMNIST            [inferência]
+  segment.py     contornos, merge de boxes, ordenação                [inferência]
+  predictor.py   onnxruntime, top-k, reconstrução da palavra         [inferência]
+app/app.py       Gradio, importa só módulos de inferência
+notebooks/desafio_final.ipynb   entrega: narrativa chamando o pacote
+models/          model.onnx, classes.json (versionados)
+reports/         métricas e figuras geradas
+tests/           pytest
+```
+
+Cada etapa de treino é executável: `uv run python -m emnist_ocr.<modulo> --help`.
+
+## Convenções
+
+- Python 3.11/3.12, `uv` para ambiente e deps, layout `src/`.
+- Código, nomes e docstrings em inglês; notebook, README e docs em português.
+- `ruff check` e `ruff format` antes de commitar. `pytest` passando.
+- Type hints nas funções públicas. Funções pequenas e puras na inferência (fáceis de testar).
+- Sem over-engineering: sem frameworks de config, sem classes onde função resolve.
+- Seed fixa (`config.SEED`) em treino e avaliação.
+- Notebook sempre executado do início ao fim antes de commitar.
+
+## Fluxo de trabalho
+
+- Seguir as fases do `PLAN.md` em ordem e marcar os checkboxes ao concluir.
+- Um commit por passo lógico, mensagem curta em inglês no imperativo.
+- Não fazer push nem deploy sem pedir.
+- Ao descobrir algo novo sobre o ambiente/infra, registrar aqui em "Infra validada" ou
+  "Armadilhas conhecidas".
+- Ao tomar uma decisão de arquitetura/trade-off ou descobrir algo não óbvio (bug de suposição,
+  resultado surpreendente, métrica relevante), adicionar uma entrada em `docs/devlog.md`
+  (contexto, decisão, por quê, aprendizado). Ao fim de cada fase, propor as entradas ao usuário.
