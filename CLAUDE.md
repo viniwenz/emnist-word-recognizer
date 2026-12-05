@@ -107,6 +107,9 @@ Cada etapa de treino é executável: `uv run python -m emnist_ocr.<modulo> --hel
 
 - Seguir as fases do `PLAN.md` em ordem e marcar os checkboxes ao concluir.
 - Um commit por passo lógico, mensagem curta em inglês no imperativo.
+- Toda mudança passa por PR, mesmo trabalhando sozinho: branch a partir da `main` atualizada
+  (`phase-N-<nome>` para fases), push, PR no GitHub, merge só com aprovação. Nunca mergear na
+  `main` localmente. O PR é o registro da fase e o momento de revisão humana.
 - Não fazer push nem deploy sem pedir.
 - Ao descobrir algo novo sobre o ambiente/infra, registrar aqui em "Infra validada" ou
   "Armadilhas conhecidas".
