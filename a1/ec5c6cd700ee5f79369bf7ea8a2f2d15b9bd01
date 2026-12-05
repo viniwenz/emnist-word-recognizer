@@ -1,0 +1,20 @@
+CLAUDE.md
+  h_0f365144a5d683 1-115
+PLAN.md
+  h_0f365144a5d683 1-66
+docs/devlog.md
+  h_0f365144a5d683 1-83
+pyproject.toml
+  h_0f365144a5d683 1-44
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a1ec5c6cd700ee5f79369bf7ea8a2f2d15b9bd01",
+  "prompts": {},
+  "humans": {
+    "h_0f365144a5d683": {
+      "author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
