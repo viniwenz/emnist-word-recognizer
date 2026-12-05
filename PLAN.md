@@ -3,12 +3,12 @@
 Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 
 ## Fase 0. Setup
-- [ ] `pyproject.toml` com extras `train` e `app`, grupo `dev`
-- [ ] `uv sync --all-extras` funcionando
-- [ ] Estrutura `src/emnist_ocr/`, `app/`, `notebooks/`, `models/`, `reports/`, `tests/`
-- [ ] `config.py` com paths e constantes
-- [ ] `Makefile` com alvos: `setup`, `lint`, `test`, `train`, `evaluate`, `export`, `app`, `deploy`
-- [ ] `uv run pytest` roda (mesmo sem testes)
+- [x] `pyproject.toml` com extras `train` e `app`, grupo `dev`
+- [x] `uv sync --all-extras` funcionando
+- [x] Estrutura `src/emnist_ocr/`, `app/`, `notebooks/`, `models/`, `reports/`, `tests/`
+- [x] `config.py` com paths e constantes
+- [x] `Makefile` com alvos: `setup`, `lint`, `test`, `train`, `evaluate`, `export`, `app`, `deploy`
+- [x] `uv run pytest` roda (mesmo sem testes)
 
 ## Fase 1. Smoke test do export
 - [ ] Construir a CNN do enunciado sem treinar
