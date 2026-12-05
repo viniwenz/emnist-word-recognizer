@@ -1,0 +1,16 @@
+.gitignore
+  h_0f365144a5d683 1-19
+README.md
+  h_0f365144a5d683 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3e30dc6436e5ee64b460c200456c8c99d75cf163",
+  "prompts": {},
+  "humans": {
+    "h_0f365144a5d683": {
+      "author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
