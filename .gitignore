@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dados e artefatos pesados
+data/
+*.keras
+*.h5
+
+# Ambiente
+.env
+.DS_Store
