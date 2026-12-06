@@ -100,3 +100,33 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
   has never called"), mesmo já construído com `keras.Input`. `export_onnx` faz uma chamada com
   zeros antes de exportar. O teste de paridade fica no `pytest` e roda de novo a cada mudança
   de versão.
+
+---
+
+## 2026-12-06. Fase 2: dados
+
+### 10. Orientação corrigida no carregamento, conferida no olho
+- **Contexto:** o EMNIST grava cada imagem transposta (a própria documentação do
+  `tensorflow-datasets` avisa). Treino e teste vêm iguais, então a accuracy não denuncia o
+  problema; só a app, que recebe letras de pé, quebraria.
+- **Decisão:** `data.fix_orientation` (um `np.transpose`) dentro de `load_split`. Daí em
+  diante tudo no projeto trabalha com letras de pé, como as do canvas.
+- **Por quê:** corrigir uma vez, na fonte, em vez de lembrar de transpor na app.
+- **Verificação:** teste unitário com uma imagem sintética em "L" + grade com 4 amostras de
+  cada uma das 47 classes no notebook. Todas de pé e cada rótulo bate com as amostras, o que
+  confirma também o mapeamento índice → caractere (`config.CLASSES`).
+
+### 11. O que a grade de amostras já antecipa sobre os erros
+- As classes fundidas misturam dois formatos: `F` tem `f`, `J` tem `j`, `M` tem `m`.
+- Grupos quase idênticos: `0`/`O`, `1`/`I`/`L` (o `l` é um traço vertical), `2`/`Z`, `5`/`S`,
+  `9`/`g`/`q`. Hipótese para a Fase 4: as maiores confusões vão estar aqui, e parte delas é
+  ambiguidade do próprio dado, não falha do modelo.
+
+### 12. Dois tropeços de ambiente no download
+- `tensorflow-datasets` 4.9.10 importa `importlib_resources` sem declarar a dependência.
+  Adicionado ao extra `train`.
+- O download do NIST (562 MB) travou em silêncio a 29 MB, sem erro nem timeout. O servidor
+  estava ok (~2 MB/s num teste com `curl`); refazer resolveu em ~6 min. Aprendizado: download
+  longo precisa de alguém medindo se o arquivo cresce; "rodando" não quer dizer "avançando".
+- Números conferidos: 112.800 treino / 18.800 teste, 2.400 e 400 por classe; validação
+  estratificada de 10% (240 por classe).

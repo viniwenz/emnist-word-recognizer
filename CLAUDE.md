@@ -55,7 +55,10 @@ O framework não é exigido. Usamos Keras para manter a arquitetura do enunciado
 ## Armadilhas conhecidas
 
 1. **Orientação do EMNIST**: imagens vêm transpostas. Corrigir no carregamento e conferir com
-   uma grade de amostras antes de treinar.
+   uma grade de amostras antes de treinar. **Feito na Fase 2** (`data.fix_orientation`).
+   Dataset via `tensorflow-datasets` em `data/tfds/` (~1,2 GB com o zip). O download do NIST
+   pode travar em silêncio: medir se o arquivo cresce e refazer se parar. O tfds precisa de
+   `importlib-resources` (já no extra `train`).
 2. **Paridade de pré-processamento**: não usar `cv2.resize(crop, (28,28))` direto (distorce `i`,
    `l`, `1`). Recortar, preservar proporção cabendo em ~20x20, centralizar por centro de massa
    num quadro 28x28, normalizar para [0,1]. Fundo preto, traço branco, como no EMNIST.
