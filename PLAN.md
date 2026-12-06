@@ -28,10 +28,10 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] Accuracy de teste registrada (esperado ~87-88%) — **86,88%** (época 13 de 16)
 
 ## Fase 4. Avaliação
-- [ ] `evaluate.py`: accuracy, precision/recall (macro e por classe), matriz de confusão
-- [ ] Top-N pares de classes mais confundidos
-- [ ] Notebook: matriz 47x47, tabela de pares, exemplos de erros
-- [ ] Respostas às perguntas (1) e (2) em markdown
+- [x] `evaluate.py`: accuracy, precision/recall (macro e por classe), matriz de confusão
+- [x] Top-N pares de classes mais confundidos
+- [x] Notebook: matriz 47x47, tabela de pares, exemplos de erros
+- [x] Respostas às perguntas (1) e (2) em markdown — 55% dos erros em 6 grupos de sósias
 
 ## Fase 5. Modelo melhorado (opcional)
 - [ ] `improved`: ReLU, BatchNorm, Dropout
