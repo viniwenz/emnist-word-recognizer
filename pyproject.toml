@@ -20,6 +20,7 @@ train = [
     "matplotlib",
     "seaborn",
     "pandas",
+    "importlib-resources>=7.1.0",
 ]
 app = ["gradio"]
 
