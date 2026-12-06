@@ -70,6 +70,9 @@ O framework não é exigido. Usamos Keras para manter a arquitetura do enunciado
    separadas. É uma POC.
 7. **Export ONNX**: `tf2onnx` costuma atrasar em relação ao TensorFlow. Validar o export com
    modelo não treinado antes de treinar (Fase 1). Se quebrar, migrar para PyTorch nessa fase.
+   **Validado na Fase 1:** `model.export(path, format="onnx")` (nativo do Keras 3) funciona com
+   TF 2.22 / Keras 3.16; Δ ~1e-8, opset 15. O modelo precisa ter sido **chamado** uma vez antes
+   do export (`export_onnx` já faz isso). `tests/test_export.py` guarda a paridade.
 
 ## Estrutura
 
