@@ -13,3 +13,12 @@ CLASSES_PATH = MODELS_DIR / "classes.json"
 SEED = 42
 IMG_SIZE = 28
 NUM_CLASSES = 47
+
+# EMNIST Balanced label order: digits, uppercase, then the 11 lowercase letters whose shape
+# differs from the uppercase. The other 15 lowercase letters are merged into their uppercase class.
+CLASSES: tuple[str, ...] = (
+    *"0123456789",
+    *"ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    *"abdefghnqrt",
+)
+assert len(CLASSES) == NUM_CLASSES
