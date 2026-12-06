@@ -1,0 +1,19 @@
+Makefile
+  s_a829d94076b8e0::t_a59d821165054d 1-3,22-24,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c6cfab5bc764399cc4c5047cd253f09a34c48a7a",
+  "prompts": {},
+  "sessions": {
+    "s_a829d94076b8e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d0ba75d-82be-406f-b3ba-7645940c269a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
