@@ -1,0 +1,21 @@
+{
+  "model": "baseline",
+  "test_accuracy": 0.8687766194343567,
+  "test_loss": 0.3844933807849884,
+  "epochs_run": 16,
+  "best_epoch": 13,
+  "train_seconds": 582.1,
+  "params": {
+    "epochs": 30,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "patience": 3,
+    "seed": 42,
+    "n_train": 101520,
+    "n_val": 11280,
+    "n_test": 18800
+  },
+  "versions": {
+    "keras": "3.16.0"
+  }
+}
