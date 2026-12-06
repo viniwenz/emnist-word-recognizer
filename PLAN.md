@@ -22,10 +22,10 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] Notebook: grade de amostras por classe, distribuição das classes
 
 ## Fase 3. Baseline
-- [ ] `model.py`: arquitetura do enunciado (`baseline`)
-- [ ] `train.py`: treino com validação, early stopping, salva `models/baseline.keras`
-- [ ] Notebook: curvas de loss/accuracy
-- [ ] Accuracy de teste registrada (esperado ~87-88%)
+- [x] `model.py`: arquitetura do enunciado (`baseline`)
+- [x] `train.py`: treino com validação, early stopping, salva `models/baseline.keras`
+- [x] Notebook: curvas de loss/accuracy
+- [x] Accuracy de teste registrada (esperado ~87-88%) — **86,88%** (época 13 de 16)
 
 ## Fase 4. Avaliação
 - [ ] `evaluate.py`: accuracy, precision/recall (macro e por classe), matriz de confusão

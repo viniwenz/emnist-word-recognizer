@@ -130,3 +130,29 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
   longo precisa de alguém medindo se o arquivo cresce; "rodando" não quer dizer "avançando".
 - Números conferidos: 112.800 treino / 18.800 teste, 2.400 e 400 por classe; validação
   estratificada de 10% (240 por classe).
+
+---
+
+## 2026-12-06. Fase 3: baseline
+
+### 13. Treino por script, notebook só carrega os resultados
+- **Contexto:** o treino completo leva ~10 min no M2 (CPU) e o notebook é reexecutado do
+  início ao fim antes de cada commit.
+- **Decisão:** `make train` treina uma vez e grava modelo, histórico, métricas e log em
+  `reports/`. O notebook carrega esses arquivos.
+- **Por quê:** reexecutar o notebook leva segundos, não 10 minutos a cada fase. O log das
+  épocas fica versionado (`reports/baseline_train.log`) como registro do treino.
+- **Trade-off:** o notebook não mostra o log do `fit` ao vivo; mostra o comando, a
+  configuração e as curvas.
+
+### 14. Resultado do baseline: 86,9% no teste
+- Adam 1e-3, batch 128, early stopping na `val_loss` (paciência 3). Parou na época 16,
+  melhores pesos na 13. Validação 87,4%, teste **86,88%**, ~10 min.
+- Um pouco abaixo dos 87–88% que eu esperava, mas teste e validação concordam.
+- **Errei uma previsão no meio do treino:** depois das épocas 4 e 5 piorarem a `val_loss`,
+  disse que o treino pararia na 6. Era oscilação; a validação voltou a melhorar até a 13.
+  Aprendizado: duas épocas ruins não são tendência, e é para isso que existe a paciência
+  do early stopping.
+- Overfitting leve e crescente (distância treino/validação de 0,4 para 2,8 pontos). A
+  arquitetura do enunciado não tem regularização, o que justifica testar o modelo melhorado
+  (Fase 5).

@@ -15,7 +15,7 @@ test:
 	uv run pytest
 
 train:
-	uv run python -m emnist_ocr.train
+	uv run python -m emnist_ocr.train --model baseline
 
 evaluate:
 	uv run python -m emnist_ocr.evaluate
