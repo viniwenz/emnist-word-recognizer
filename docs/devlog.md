@@ -81,3 +81,22 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
   O Claude Code implementa fase a fase; eu reviso, decido e valido.
 - Papel humano: definir o que importa testar, desconfiar de resultados "certos demais" (item 4),
   e tomar as decisões de trade-off (itens 2, 3, 5, 6).
+
+---
+
+## 2026-12-06. Fase 1: smoke test do export
+
+### 9. Export nativo do Keras 3 em vez de chamar tf2onnx direto
+- **Contexto:** o risco mapeado era o tf2onnx (1.17) não acompanhar TF 2.22 / Keras 3.16 /
+  numpy 2.5 / protobuf 7. Plano: testar o export com a CNN do enunciado **sem treinar**.
+- **Decisão:** usar `model.export(path, format="onnx")`, que já vem no Keras 3 (por baixo usa o
+  tf2onnx no backend TF). Sem fallback e sem código para o caso de falha: funcionou de primeira.
+- **Por quê:** uma linha, mantida pelo próprio Keras; a assinatura de entrada sai do modelo, com
+  o batch dinâmico.
+- **Resultado:** diferença máxima Keras vs `onnxruntime` = **~1e-8** (critério era < 1e-5) num
+  lote de 8 imagens aleatórias. Opset 15, só ops padrão (Conv, MaxPool, MatMul, Tanh, Softmax...),
+  ~7 MB. A migração para PyTorch não é necessária.
+- **Aprendizado:** o Keras recusa exportar um modelo que nunca foi chamado ("The model provided
+  has never called"), mesmo já construído com `keras.Input`. `export_onnx` faz uma chamada com
+  zeros antes de exportar. O teste de paridade fica no `pytest` e roda de novo a cada mudança
+  de versão.

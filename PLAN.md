@@ -11,10 +11,10 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] `uv run pytest` roda (mesmo sem testes)
 
 ## Fase 1. Smoke test do export
-- [ ] Construir a CNN do enunciado sem treinar
-- [ ] Exportar para ONNX
-- [ ] Comparar saída Keras vs `onnxruntime` no mesmo input (diferença < 1e-5)
-- [ ] Se falhar: decidir migração para PyTorch e atualizar `CLAUDE.md`
+- [x] Construir a CNN do enunciado sem treinar
+- [x] Exportar para ONNX (export nativo do Keras 3, opset 15)
+- [x] Comparar saída Keras vs `onnxruntime` no mesmo input (diferença < 1e-5) — medido ~1e-8
+- [x] Se falhar: decidir migração para PyTorch e atualizar `CLAUDE.md` — não foi necessário
 
 ## Fase 2. Dados
 - [ ] `data.py`: carregar EMNIST Balanced (train/test), corrigir orientação, normalizar
