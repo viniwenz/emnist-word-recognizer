@@ -1,0 +1,21 @@
+tests/test_config.py
+  s_e9c0ce49366606::t_d2b55a787aae51 12-20
+src/emnist_ocr/config.py
+  s_e9c0ce49366606::t_d2b55a787aae51 16-24
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "46dd90c56372756e27d85c83f29945e2284a1451",
+  "prompts": {},
+  "sessions": {
+    "s_e9c0ce49366606": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4370c86b-4346-43ed-900d-73e1722ffe38",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
