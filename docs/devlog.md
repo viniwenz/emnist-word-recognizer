@@ -156,3 +156,24 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
 - Overfitting leve e crescente (distância treino/validação de 0,4 para 2,8 pontos). A
   arquitetura do enunciado não tem regularização, o que justifica testar o modelo melhorado
   (Fase 5).
+
+---
+
+## 2026-12-06. Fase 4: avaliação
+
+### 15. Erro concentrado em sósias: 55% dos erros em 14 classes
+- Seis grupos (`1/I/L`, `9/q/g`, `F/f`, `0/O`, `2/Z`, `5/S`) concentram 1.356 dos 2.467 erros
+  do teste. Confirma a hipótese da entrada 11.
+- Consequência: o teto realista no Balanced fica perto de 90%, e o modelo melhorado (Fase 5)
+  deve ganhar nos erros fora dos grupos, não dentro deles.
+
+### 16. `F` → `f` é o pior par, e o problema está no rótulo
+- 42% dos `F` saem como `f`, mas as imagens são `f` minúsculo (e o inverso também). O rótulo
+  do NIST vem do campo do formulário, não do que a pessoa escreveu. O mesmo vale para `q` → `9`.
+- Aprendizado: olhar os exemplos de erro antes de culpar o modelo. A taxa sozinha sugeria um
+  modelo ruim em `F`.
+
+### 17. A confiança separa dúvida de engano
+- Perto de 50% em `1/I/L` (o modelo divide a probabilidade), acima de 80% em `q` → `9` (rótulo
+  parece errado) e em `4` → `Y` (erro real do modelo, o caso com mais a ganhar).
+- Na app, mostrar o top-3 por letra deixa a dúvida visível para o usuário.
