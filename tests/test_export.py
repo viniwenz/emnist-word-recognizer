@@ -11,14 +11,15 @@ import onnxruntime as ort  # noqa: E402
 
 from emnist_ocr import config  # noqa: E402
 from emnist_ocr.export import export_onnx  # noqa: E402
-from emnist_ocr.model import build_baseline  # noqa: E402
+from emnist_ocr.model import build_baseline, build_improved  # noqa: E402
 
 STANDARD_DOMAINS = {"", "ai.onnx", "ai.onnx.ml"}
 
 
-def test_onnx_matches_keras(tmp_path) -> None:
+@pytest.mark.parametrize("builder", [build_baseline, build_improved])
+def test_onnx_matches_keras(tmp_path, builder) -> None:
     keras.utils.set_random_seed(config.SEED)
-    model = build_baseline()
+    model = builder()
     path = export_onnx(model, tmp_path / "model.onnx")
 
     proto = onnx.load(str(path))
