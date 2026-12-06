@@ -1,0 +1,19 @@
+reports/baseline_eval.json
+  s_a829d94076b8e0::t_bd4a31ec302392 1-478
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e9a28e712297a1a48e82d627d239d6d5ebaafbcb",
+  "prompts": {},
+  "sessions": {
+    "s_a829d94076b8e0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1d0ba75d-82be-406f-b3ba-7645940c269a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
