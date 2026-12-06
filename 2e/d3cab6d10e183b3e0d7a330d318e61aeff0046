@@ -1,0 +1,23 @@
+reports/baseline_history.json
+  s_e9c0ce49366606::t_911b8bb661223c 1-74
+reports/baseline_metrics.json
+  s_e9c0ce49366606::t_1a18a48857967a 1-21
+reports/baseline_train.log
+  s_e9c0ce49366606::t_80269916e3dfdc 1-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ed3cab6d10e183b3e0d7a330d318e61aeff0046",
+  "prompts": {},
+  "sessions": {
+    "s_e9c0ce49366606": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4370c86b-4346-43ed-900d-73e1722ffe38",
+        "model": "unknown"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
