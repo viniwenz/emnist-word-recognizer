@@ -17,9 +17,9 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] Se falhar: decidir migração para PyTorch e atualizar `CLAUDE.md` — não foi necessário
 
 ## Fase 2. Dados
-- [ ] `data.py`: carregar EMNIST Balanced (train/test), corrigir orientação, normalizar
-- [ ] Mapeamento índice -> caractere (47 classes) em `config.py` ou `classes.json`
-- [ ] Notebook: grade de amostras por classe, distribuição das classes
+- [x] `data.py`: carregar EMNIST Balanced (train/test), corrigir orientação, normalizar
+- [x] Mapeamento índice -> caractere (47 classes) em `config.py` (`CLASSES`)
+- [x] Notebook: grade de amostras por classe, distribuição das classes
 
 ## Fase 3. Baseline
 - [ ] `model.py`: arquitetura do enunciado (`baseline`)
