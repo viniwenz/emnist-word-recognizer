@@ -1,0 +1,23 @@
+{
+  "model": "improved",
+  "test_accuracy": 0.8894680738449097,
+  "test_loss": 0.2972240149974823,
+  "epochs_run": 26,
+  "best_epoch": 21,
+  "train_seconds": 1454.8,
+  "params": {
+    "epochs": 40,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "patience": 5,
+    "augment": true,
+    "reduce_lr": true,
+    "seed": 42,
+    "n_train": 101520,
+    "n_val": 11280,
+    "n_test": 18800
+  },
+  "versions": {
+    "keras": "3.16.0"
+  }
+}

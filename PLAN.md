@@ -34,16 +34,17 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] Respostas às perguntas (1) e (2) em markdown — 55% dos erros em 6 grupos de sósias
 
 ## Fase 5. Modelo melhorado (opcional)
-- [ ] `improved`: ReLU, BatchNorm, Dropout
-- [ ] Data augmentation leve (rotação, shift, zoom, espessura)
-- [ ] Comparação baseline vs improved no notebook
-- [ ] Escolher modelo final
+- [x] `improved`: ReLU, BatchNorm, Dropout
+- [x] Data augmentation leve (rotação, shift, zoom, espessura)
+- [x] Comparação baseline vs improved no notebook
+- [x] Escolher modelo final — **improved, 88,95%** (época 21 de 26)
 
 ## Fase 6. Inferência
 - [ ] `export.py`: modelo final -> `models/model.onnx` + `models/classes.json`
 - [ ] `preprocess.py`: canvas RGBA -> máscara -> crop -> 28x28 estilo EMNIST
 - [ ] `segment.py`: contornos, filtro de ruído, merge de boxes sobrepostas, ordenação
 - [ ] `predictor.py`: carregar ONNX, prever lote de letras, top-k, palavra
+- [ ] Modo só letras no `predictor` (descarta dígitos; desfaz 0/O, 1/I/L, 9/q/g — devlog 19)
 - [ ] Testes com palavras sintéticas montadas a partir de letras do EMNIST
 - [ ] Notebook: demo do pipeline em imagens de palavras
 

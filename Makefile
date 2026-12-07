@@ -1,4 +1,6 @@
-.PHONY: setup lint format test train evaluate export app deploy
+.PHONY: setup lint format test train train-improved evaluate export app deploy
+
+MODEL ?= baseline
 
 setup:
 	uv sync --all-extras
@@ -17,8 +19,11 @@ test:
 train:
 	uv run python -m emnist_ocr.train --model baseline
 
+train-improved:
+	uv run python -m emnist_ocr.train --model improved --augment --reduce-lr --patience 5 --epochs 40
+
 evaluate:
-	uv run python -m emnist_ocr.evaluate
+	uv run python -m emnist_ocr.evaluate --model $(MODEL)
 
 export:
 	uv run python -m emnist_ocr.export

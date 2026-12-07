@@ -1,0 +1,75 @@
+Epoch 1/40
+794/794 - 47s - 59ms/step - accuracy: 0.7179 - loss: 0.8988 - val_accuracy: 0.8438 - val_loss: 0.4480 - learning_rate: 0.0010
+Epoch 2/40
+794/794 - 44s - 55ms/step - accuracy: 0.8254 - loss: 0.5052 - val_accuracy: 0.8397 - val_loss: 0.4641 - learning_rate: 0.0010
+Epoch 3/40
+794/794 - 49s - 62ms/step - accuracy: 0.8384 - loss: 0.4536 - val_accuracy: 0.8444 - val_loss: 0.4347 - learning_rate: 0.0010
+Epoch 4/40
+794/794 - 51s - 64ms/step - accuracy: 0.8476 - loss: 0.4229 - val_accuracy: 0.8639 - val_loss: 0.3749 - learning_rate: 0.0010
+Epoch 5/40
+794/794 - 62s - 79ms/step - accuracy: 0.8546 - loss: 0.4029 - val_accuracy: 0.8689 - val_loss: 0.3583 - learning_rate: 0.0010
+Epoch 6/40
+794/794 - 48s - 60ms/step - accuracy: 0.8603 - loss: 0.3889 - val_accuracy: 0.8694 - val_loss: 0.3577 - learning_rate: 0.0010
+Epoch 7/40
+794/794 - 52s - 66ms/step - accuracy: 0.8622 - loss: 0.3767 - val_accuracy: 0.8673 - val_loss: 0.3635 - learning_rate: 0.0010
+Epoch 8/40
+794/794 - 50s - 63ms/step - accuracy: 0.8653 - loss: 0.3679 - val_accuracy: 0.8777 - val_loss: 0.3251 - learning_rate: 0.0010
+Epoch 9/40
+794/794 - 46s - 58ms/step - accuracy: 0.8697 - loss: 0.3565 - val_accuracy: 0.8726 - val_loss: 0.3512 - learning_rate: 0.0010
+Epoch 10/40
+794/794 - 45s - 57ms/step - accuracy: 0.8705 - loss: 0.3526 - val_accuracy: 0.8765 - val_loss: 0.3317 - learning_rate: 0.0010
+Epoch 11/40
+794/794 - 45s - 57ms/step - accuracy: 0.8790 - loss: 0.3243 - val_accuracy: 0.8848 - val_loss: 0.3048 - learning_rate: 5.0000e-04
+Epoch 12/40
+794/794 - 46s - 58ms/step - accuracy: 0.8821 - loss: 0.3153 - val_accuracy: 0.8871 - val_loss: 0.3021 - learning_rate: 5.0000e-04
+Epoch 13/40
+794/794 - 45s - 57ms/step - accuracy: 0.8836 - loss: 0.3116 - val_accuracy: 0.8833 - val_loss: 0.3066 - learning_rate: 5.0000e-04
+Epoch 14/40
+794/794 - 46s - 58ms/step - accuracy: 0.8859 - loss: 0.3066 - val_accuracy: 0.8821 - val_loss: 0.3153 - learning_rate: 5.0000e-04
+Epoch 15/40
+794/794 - 46s - 58ms/step - accuracy: 0.8888 - loss: 0.2930 - val_accuracy: 0.8911 - val_loss: 0.2959 - learning_rate: 2.5000e-04
+Epoch 16/40
+794/794 - 7264s - 9s/step - accuracy: 0.8899 - loss: 0.2928 - val_accuracy: 0.8917 - val_loss: 0.2939 - learning_rate: 2.5000e-04
+Epoch 17/40
+794/794 - 12299s - 15s/step - accuracy: 0.8902 - loss: 0.2876 - val_accuracy: 0.8952 - val_loss: 0.2873 - learning_rate: 2.5000e-04
+Epoch 18/40
+794/794 - 9667s - 12s/step - accuracy: 0.8908 - loss: 0.2884 - val_accuracy: 0.8902 - val_loss: 0.2909 - learning_rate: 2.5000e-04
+Epoch 19/40
+794/794 - 10984s - 14s/step - accuracy: 0.8920 - loss: 0.2825 - val_accuracy: 0.8896 - val_loss: 0.2981 - learning_rate: 2.5000e-04
+Epoch 20/40
+794/794 - 6056s - 8s/step - accuracy: 0.8952 - loss: 0.2757 - val_accuracy: 0.8928 - val_loss: 0.2893 - learning_rate: 1.2500e-04
+Epoch 21/40
+794/794 - 4933s - 6s/step - accuracy: 0.8947 - loss: 0.2759 - val_accuracy: 0.8925 - val_loss: 0.2858 - learning_rate: 1.2500e-04
+Epoch 22/40
+794/794 - 4994s - 6s/step - accuracy: 0.8941 - loss: 0.2755 - val_accuracy: 0.8915 - val_loss: 0.2896 - learning_rate: 1.2500e-04
+Epoch 23/40
+794/794 - 5981s - 8s/step - accuracy: 0.8957 - loss: 0.2730 - val_accuracy: 0.8903 - val_loss: 0.2932 - learning_rate: 1.2500e-04
+Epoch 24/40
+794/794 - 866s - 1s/step - accuracy: 0.8960 - loss: 0.2703 - val_accuracy: 0.8944 - val_loss: 0.2882 - learning_rate: 6.2500e-05
+Epoch 25/40
+794/794 - 46s - 58ms/step - accuracy: 0.8965 - loss: 0.2686 - val_accuracy: 0.8943 - val_loss: 0.2895 - learning_rate: 6.2500e-05
+Epoch 26/40
+794/794 - 48s - 60ms/step - accuracy: 0.8992 - loss: 0.2638 - val_accuracy: 0.8934 - val_loss: 0.2867 - learning_rate: 3.1250e-05
+{
+  "model": "improved",
+  "test_accuracy": 0.8894680738449097,
+  "test_loss": 0.2972240149974823,
+  "epochs_run": 26,
+  "best_epoch": 21,
+  "train_seconds": 1454.8,
+  "params": {
+    "epochs": 40,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "patience": 5,
+    "augment": true,
+    "reduce_lr": true,
+    "seed": 42,
+    "n_train": 101520,
+    "n_val": 11280,
+    "n_test": 18800
+  },
+  "versions": {
+    "keras": "3.16.0"
+  }
+}

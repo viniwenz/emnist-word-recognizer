@@ -177,3 +177,31 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
 - Perto de 50% em `1/I/L` (o modelo divide a probabilidade), acima de 80% em `q` → `9` (rótulo
   parece errado) e em `4` → `Y` (erro real do modelo, o caso com mais a ganhar).
 - Na app, mostrar o top-3 por letra deixa a dúvida visível para o usuário.
+
+---
+
+## 2026-12-07. Fase 5: modelo melhorado
+
+### 18. Modelo improved: 88,95% com o mesmo esqueleto
+- **Decisão:** manter o esqueleto do enunciado (convs 32/48/64 5x5, densas 512/84) e trocar só
+  as práticas: ReLU, BatchNorm, Dropout 0,4, augmentation leve (rotação ±11°, deslocamento e
+  zoom de 10%, espessamento 2x2 em 30% das imagens) e learning rate caindo pela metade no platô.
+- **Por quê:** a comparação mede as práticas, não o tamanho da rede (1,77 M parâmetros nos dois).
+- Augmentation e LR schedule são flags desligadas por padrão, para `make train` continuar
+  reproduzindo o baseline exatamente.
+- Resultado: 86,88% → **88,95%** no teste (389 erros a menos), melhor época 21 de 26, ~24 min
+  de CPU (contra 10 min). Sem overfitting: a validação melhorou até o fim.
+- **Aprendizado:** o espessamento 3x3 fechava o buraco do `a` quando o traço já era grosso.
+  Olhar as amostras aumentadas antes de treinar pegou isso; o número do teste não pegaria.
+- O Mac dormiu no meio do treino: o log mostra épocas de horas, mas o `train_seconds`
+  (`perf_counter`) não conta o tempo suspenso.
+
+### 19. O ganho veio de fora dos grupos, e o modelo passou a escolher um lado
+- Erros fora dos grupos de sósias: 1.111 → 670 (−40%). Dentro: 1.356 → 1.408 (+4%).
+  Confirma a previsão da entrada 15.
+- O baseline dividia a dúvida; o `improved` chama quase toda elipse de `0` (68% dos `O`) e quase
+  todo traço vertical de `1` (~43% dos `I` e dos `L`). No teste do EMNIST é neutro; na app,
+  `OLD` viraria `01D`.
+- **Decisão:** modo só letras no `predictor` (Fase 6), restringindo o argmax às 37 classes de
+  letras. Resolve `0/O`, `1/I/L`, `9/q/g`, `2/Z` e `5/S` de uma vez.
+- Ablação sem augmentation ficou de fora: o augmentation mira o canvas, e o teste dele é a app.
