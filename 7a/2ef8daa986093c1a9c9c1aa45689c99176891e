@@ -1,0 +1,23 @@
+src/emnist_ocr/synth.py
+  s_8a5d39b283faba::t_cc809b53e4f0ae 1-64
+tests/test_pipeline.py
+  s_8a5d39b283faba::t_9362fde714d73f 43-44
+  s_8a5d39b283faba::t_a755eba6dda75f 40-41
+  s_8a5d39b283faba::t_f076c1cdcc11e6 1-39,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7a2ef8daa986093c1a9c9c1aa45689c99176891e",
+  "prompts": {},
+  "sessions": {
+    "s_8a5d39b283faba": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5787f70d-0399-400d-a9b6-a773efe67bc4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
