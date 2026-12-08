@@ -205,3 +205,51 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
 - **Decisão:** modo só letras no `predictor` (Fase 6), restringindo o argmax às 37 classes de
   letras. Resolve `0/O`, `1/I/L`, `9/q/g`, `2/Z` e `5/S` de uma vez.
 - Ablação sem augmentation ficou de fora: o augmentation mira o canvas, e o teste dele é a app.
+
+---
+
+## 2026-12-07. Fase 6: inferência
+
+### 20. Medir o EMNIST antes de imitar: 22 px, não 20
+- **Contexto:** o plano dizia "caber em ~20x20 e centralizar pelo centro de massa", a receita
+  do MNIST.
+- **Medição no teste (binarizado em 50%):** maior lado da letra com mediana de 22 px, traço de
+  2,7 px, e 99% dos pixels de tinta em tons de cinza (o EMNIST foi suavizado antes de reduzir).
+  O artigo do EMNIST confirma: a letra é centralizada num quadrado com 2 px de margem.
+- **Decisão:** `to_emnist` ajusta o maior lado para 22 px, centraliza a caixa (não o centro de
+  massa) e aplica um blur gaussiano leve (σ = 0,6). O blur sozinho vale ~1,5 ponto.
+- **Aprendizado:** a receita "conhecida" era de outro dataset. Medir custou um script de 20
+  linhas.
+
+### 21. Normalizar a espessura do traço antes de reduzir
+- **Contexto:** o pincel do canvas tem espessura fixa, mas a letra pode ser grande ou pequena,
+  então a espessura relativa muda muito.
+- **Decisão:** estimar a espessura (2 × área / perímetro) e dilatar ou erodir a máscara na
+  resolução original para chegar a ~2,7 px na escala final. A erosão tem limite, para não
+  partir a letra.
+- **Validação:** letras do teste ampliadas 10x e redesenhadas com 4 espessuras de pincel.
+  Sem normalização: 84,9% (fino) a 78,6% (muito grosso). Com: 89,3% a 92,5%, contra 93,0% do
+  EMNIST direto.
+- **Bug pego pela figura:** a simulação dilatava um recorte justo, e o `cv2.dilate` não cresce
+  além da borda da imagem; as letras grossas saíam com lados retos e a tabela mostrava 85% no
+  "muito grosso". O `to_emnist` já fazia padding antes de dilatar; a simulação não. De novo,
+  olhar as imagens pegou o que o número escondia.
+
+### 22. Modo só letras: de 32% para 70% de palavras certas
+- Restringir a saída às 37 classes de letras (decisão da entrada 19) sobe a accuracy nas letras
+  do teste de 87,9% para 92,8%. Recall de `O`: 28% → 94%; `L`: 50% → 86%.
+- Em 400 palavras sintéticas (letras do teste montadas como palavras): segmentação certa em
+  98,5%, 93,4% por letra, **69,8% de palavras inteiras**, contra 32,2% com as 47 classes.
+- 0,934 elevado ao tamanho médio das palavras (5,2) dá 70%: os erros de letra são
+  independentes, e a montagem da palavra não perde nada.
+
+### 23. Testar o pipeline com palavras sintéticas do próprio EMNIST
+- **Decisão:** `synth.render_word` monta palavras com letras do teste ampliadas, tamanho,
+  altura e espaçamento aleatórios, no formato do Sketchpad (RGBA, fundo branco opaco).
+- **Por quê:** testa segmentação, pré-processamento e reconstrução de ponta a ponta com rótulo
+  conhecido, sem desenhar à mão. Se a accuracy por letra no pipeline bate com a do modelo no
+  EMNIST (93,4% contra 92,8%), a paridade está garantida.
+- **Limite:** as palavras sintéticas têm letras do mesmo tamanho e traço contínuo do EMNIST. O
+  teste de verdade é o canvas, na Fase 7.
+- A fronteira treino/inferência virou teste: um subprocesso importa `predictor` e `synth` e
+  falha se `tensorflow` ou `keras` aparecerem em `sys.modules`.
