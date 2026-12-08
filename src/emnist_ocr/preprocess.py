@@ -67,12 +67,13 @@ def crop_to_ink(mask: np.ndarray) -> np.ndarray:
     return mask[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
 
 
-def to_emnist(mask: np.ndarray) -> np.ndarray:
+def to_emnist(mask: np.ndarray, stroke: bool = True) -> np.ndarray:
     """Turn the binary mask of one character into a model input.
 
     Crop to the ink, normalize stroke width for the final scale, resize keeping the aspect
     ratio so the longest side is FIT_SIZE, center the bounding box in a 28x28 black frame
     (as EMNIST does) and soften the edges. Returns float32 (28, 28, 1) in [0, 1].
+    `stroke=False` skips the stroke width normalization (for ablation only).
     """
     crop = crop_to_ink(mask)
     frame = np.zeros((IMG_SIZE, IMG_SIZE), dtype=np.float32)
@@ -82,7 +83,8 @@ def to_emnist(mask: np.ndarray) -> np.ndarray:
     scale = FIT_SIZE / max(crop.shape)
     pad = int(np.ceil(TARGET_STROKE / scale))  # room for dilation
     crop = cv2.copyMakeBorder(crop, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=0)
-    crop = crop_to_ink(normalize_stroke(crop, TARGET_STROKE / scale))
+    if stroke:
+        crop = crop_to_ink(normalize_stroke(crop, TARGET_STROKE / scale))
 
     scale = FIT_SIZE / max(crop.shape)
     h = max(1, round(crop.shape[0] * scale))

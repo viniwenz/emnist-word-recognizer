@@ -33,6 +33,18 @@ def letter_ink(image: np.ndarray, scale: float) -> np.ndarray:
     return mask[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
 
 
+def restroke(mask: np.ndarray, radius: int) -> np.ndarray:
+    """Thicken (radius > 0) or thin (radius < 0) a binary mask, to simulate other brush sizes."""
+    if radius == 0:
+        return mask
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * abs(radius) + 1,) * 2)
+    if radius < 0:
+        return cv2.erode(mask, kernel)
+    # Pad first: dilation cannot grow past the image border, and the mask is a tight crop.
+    padded = cv2.copyMakeBorder(mask, *(radius,) * 4, cv2.BORDER_CONSTANT, value=0)
+    return cv2.dilate(padded, kernel)
+
+
 def render_word(
     letters: list[np.ndarray],
     rng: np.random.Generator,
