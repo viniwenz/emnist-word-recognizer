@@ -253,3 +253,21 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
   teste de verdade é o canvas, na Fase 7.
 - A fronteira treino/inferência virou teste: um subprocesso importa `predictor` e `synth` e
   falha se `tensorflow` ou `keras` aparecerem em `sys.modules`.
+
+---
+
+## 2026-12-07. Fase 7: app
+
+### 24. A app mostra o que o modelo vê, não só a resposta
+- **Decisão:** além da palavra, a app mostra as caixas encontradas, a entrada 28x28 de cada
+  letra e o top-3 por letra.
+- **Por quê:** quando a palavra sai errada, dá para ver na hora se o problema foi a
+  segmentação (caixa errada), o pré-processamento (28x28 estranho) ou o modelo (dúvida entre
+  sósias, visível no top-3). Também é o que torna a POC explicável numa demo.
+- **Detalhe:** a tabela mostra a classe do EMNIST como ela é. Passar tudo para minúsculas
+  juntava `Q` e `q`, que são classes diferentes, e a tabela repetia `q` duas vezes. Só a
+  palavra final sai em minúsculas.
+- Canvas largo (1200x400) com pincel preto fixo: cabe uma palavra, e o pincel fixo evita cor
+  clara que o threshold não pegaria. A espessura não importa tanto, porque o pré-processamento
+  normaliza o traço (entrada 21).
+- Testado desenhando à mão: funcionou bem.
