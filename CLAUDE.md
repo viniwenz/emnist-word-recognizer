@@ -60,10 +60,12 @@ O framework não é exigido. Usamos Keras para manter a arquitetura do enunciado
    pode travar em silêncio: medir se o arquivo cresce e refazer se parar. O tfds precisa de
    `importlib-resources` (já no extra `train`).
 2. **Paridade de pré-processamento**: não usar `cv2.resize(crop, (28,28))` direto (distorce `i`,
-   `l`, `1`). Recortar, preservar proporção cabendo em ~20x20, centralizar por centro de massa
-   num quadro 28x28, normalizar para [0,1]. Fundo preto, traço branco, como no EMNIST.
-3. **Espessura do traço**: depois do downscale o traço deve parecer com o do EMNIST.
-   Se necessário, dilatar/erodir antes do resize.
+   `l`, `1`). Recortar, preservar proporção com o maior lado em **22 px** (medido no EMNIST, não
+   os 20 do MNIST), centralizar a caixa num quadro 28x28, blur leve (σ 0,6), normalizar para
+   [0,1]. Fundo preto, traço branco. **Feito na Fase 6** (`preprocess.to_emnist`, devlog 20).
+3. **Espessura do traço**: depois do downscale o traço deve parecer com o do EMNIST (~2,7 px).
+   `preprocess.normalize_stroke` dilata/erode antes do resize (devlog 21). Ao dilatar um
+   recorte justo, fazer padding antes: `cv2.dilate` não cresce além da borda.
 4. **Letras com mais de um contorno** (`i`, `j`): `RETR_EXTERNAL` gera contornos separados.
    Juntar boxes que se sobrepõem no eixo x. Filtrar ruído por área mínima.
 5. **Classes fundidas no Balanced**: c/C, i/I, j/J, k/K, l/L, m/M, o/O, p/P, s/S, u/U, v/V,
@@ -89,7 +91,8 @@ src/emnist_ocr/
   export.py      keras -> onnx + classes.json                        [treino]
   preprocess.py  canvas -> máscara -> 28x28 estilo EMNIST            [inferência]
   segment.py     contornos, merge de boxes, ordenação                [inferência]
-  predictor.py   onnxruntime, top-k, reconstrução da palavra         [inferência]
+  predictor.py   onnxruntime, modo só letras, top-k, palavra         [inferência]
+  synth.py       palavras sintéticas com letras do EMNIST (testes)   [inferência]
 app/app.py       Gradio, importa só módulos de inferência
 notebooks/desafio_final.ipynb   entrega: narrativa chamando o pacote
 models/          model.onnx, classes.json (versionados)
