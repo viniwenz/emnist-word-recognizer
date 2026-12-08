@@ -50,10 +50,10 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] Notebook: demo do pipeline em imagens de palavras
 
 ## Fase 7. App
-- [ ] `app/app.py`: Sketchpad, botão, palavra, recortes por letra, top-3 por letra
-- [ ] Placeholder `@spaces.GPU` (exigência do ZeroGPU)
-- [ ] Instrução na UI: letras separadas, letra de forma
-- [ ] Roda local com `make app`
+- [x] `app/app.py`: Sketchpad, botão, palavra, recortes por letra, top-3 por letra
+- [x] Placeholder `@spaces.GPU` (exigência do ZeroGPU)
+- [x] Instrução na UI: letras separadas, letra de forma
+- [x] Roda local com `make app` — testado desenhando à mão
 
 ## Fase 8. Deploy
 - [ ] `make deploy`: monta pasta temporária (app.py, requirements.txt, pacote de inferência,

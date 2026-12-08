@@ -48,6 +48,9 @@ O framework não é exigido. Usamos Keras para manter a arquitetura do enunciado
 - Canvas (`gr.Sketchpad(type="numpy")`): `editor["composite"]` chega como **800x800 RGBA, uint8,
   fundo branco opaco** (alpha = 255 em tudo). Detectar tinta pelo RGB/gray, nunca pelo alpha.
   Traço padrão é grosso, o que ajuda no downscale para 28x28.
+- Gradio 6 (6.33 local): `css` e `theme` vão em `demo.launch()`, não em `gr.Blocks()`. A app usa
+  `canvas_size=(1200, 400)`, `fixed_canvas=True` e pincel preto fixo de 14 px; o `composite` sai
+  no tamanho do canvas. `spaces` não existe local: import protegido por `try/except`.
 - Deploy: `hf upload viniwenz/emnist-word-recognizer <pasta> . --repo-type=space`
   (CLI `hf` já autenticado na máquina). Usar `--delete` para remover arquivos antigos.
 - Plano B se o HF fechar a brecha do ZeroGPU: Static Space com canvas JS + `onnxruntime-web`.
