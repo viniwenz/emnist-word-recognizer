@@ -1,0 +1,21 @@
+CLAUDE.md
+  s_567531af029777::t_9f0871266e4bed 54-65
+PLAN.md
+  s_567531af029777::t_fb838fe23ae4e2 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f38197d9fb09dbe04ad424661f07d36b79c79b14",
+  "prompts": {},
+  "sessions": {
+    "s_567531af029777": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fbfad8a-5b38-4a20-8439-3b363dabb26f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
