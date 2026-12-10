@@ -17,3 +17,6 @@ data/
 # Ambiente
 .env
 .DS_Store
+
+# Build
+build/

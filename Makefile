@@ -1,4 +1,4 @@
-.PHONY: setup lint format test train train-improved evaluate export app deploy
+.PHONY: setup lint format test train train-improved evaluate export app space deploy
 
 MODEL ?= baseline
 FINAL_MODEL ?= improved
@@ -32,5 +32,12 @@ export:
 app:
 	uv run python app/app.py
 
-deploy:
-	@echo "deploy: not implemented yet (Phase 8)" && exit 1
+SPACE ?= viniwenz/emnist-word-recognizer
+SPACE_DIR ?= build/space
+
+space:
+	uv run python scripts/build_space.py $(SPACE_DIR)
+
+deploy: space
+	hf upload $(SPACE) $(SPACE_DIR) . --repo-type=space --delete="*" \
+		--commit-message="Deploy $$(git rev-parse --short HEAD)"
