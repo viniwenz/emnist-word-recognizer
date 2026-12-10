@@ -43,6 +43,8 @@ def test_space_readme_frontmatter(space) -> None:
     readme = (out / "README.md").read_text()
     assert readme.startswith("---\n")
     assert "sdk: gradio\n" in readme and "app_file: app.py\n" in readme
+    # default is 3.10, too old for the pinned onnxruntime
+    assert 'python_version: "3.12"\n' in readme
 
 
 def test_space_app_runs_from_staged_copy(space) -> None:
