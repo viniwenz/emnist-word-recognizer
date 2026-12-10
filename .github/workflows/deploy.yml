@@ -1,0 +1,41 @@
+# Deploy the Gradio app to the Hugging Face Space on every merge to main that touches it.
+# Needs the repository secret HF_TOKEN (write access to the Space).
+name: Deploy Space
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - app/**
+      - src/emnist_ocr/**
+      - models/model.onnx
+      - models/classes.json
+      - scripts/build_space.py
+      - Makefile
+      - .github/workflows/deploy.yml
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-space
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install app dependencies (no TensorFlow)
+        run: |
+          uv sync --extra app
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Test the staged Space
+        run: uv run pytest -q tests/test_build_space.py tests/test_app.py
+
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: make deploy
