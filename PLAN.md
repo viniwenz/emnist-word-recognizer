@@ -58,7 +58,7 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 ## Fase 8. Deploy
 - [x] `make deploy`: monta pasta temporária (app.py, requirements.txt, pacote de inferência,
       models/) e roda `hf upload --delete`
-- [ ] Testar em aba anônima
+- [x] Testar em aba anônima
 - [ ] GitHub Action de deploy com secret `HF_TOKEN`
 
 ## Fase 9. Entrega
