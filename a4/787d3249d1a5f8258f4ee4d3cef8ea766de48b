@@ -1,0 +1,21 @@
+scripts/build_space.py
+  s_567531af029777::t_6af112edd65ebf 35
+tests/test_build_space.py
+  s_567531af029777::t_7baefa40109218 46-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a4787d3249d1a5f8258f4ee4d3cef8ea766de48b",
+  "prompts": {},
+  "sessions": {
+    "s_567531af029777": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fbfad8a-5b38-4a20-8439-3b363dabb26f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
