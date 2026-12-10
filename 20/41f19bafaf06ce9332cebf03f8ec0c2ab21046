@@ -1,0 +1,19 @@
+.github/workflows/deploy.yml
+  s_567531af029777::t_6a140be6b2e7c9 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2041f19bafaf06ce9332cebf03f8ec0c2ab21046",
+  "prompts": {},
+  "sessions": {
+    "s_567531af029777": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9fbfad8a-5b38-4a20-8439-3b363dabb26f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <[vinicius.w.s@hotmail.com](mailto:vinicius.w.s@hotmail.com)>"
+    }
+  }
+}
