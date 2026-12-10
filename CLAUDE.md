@@ -51,8 +51,18 @@ O framework não é exigido. Usamos Keras para manter a arquitetura do enunciado
 - Gradio 6 (6.33 local): `css` e `theme` vão em `demo.launch()`, não em `gr.Blocks()`. A app usa
   `canvas_size=(1200, 400)`, `fixed_canvas=True` e pincel preto fixo de 14 px; o `composite` sai
   no tamanho do canvas. `spaces` não existe local: import protegido por `try/except`.
-- Deploy: `hf upload viniwenz/emnist-word-recognizer <pasta> . --repo-type=space`
-  (CLI `hf` já autenticado na máquina). Usar `--delete` para remover arquivos antigos.
+- Deploy: `make deploy` monta `build/space/` (`scripts/build_space.py`: app, módulos de
+  inferência, `models/`, `requirements.txt`, README com frontmatter, `.gitattributes`) e roda
+  `hf upload ... --delete="*"` (CLI `hf` já autenticado na máquina). O `.gitattributes` vai no
+  build para o `--delete` não apagar a regra de LFS do `.onnx`.
+- **Python do Space é 3.10 por padrão**: o `onnxruntime` 1.32 não instala. O frontmatter fixa
+  `python_version: "3.12"`. O log de run mostra um traceback "Exception ignored in
+  BaseEventLoop.__del__ ... Invalid file descriptor": é ruído, a app sobe normal.
+- O Space chegou a sumir da conta (dez/2026) e foi recriado com
+  `hf repos create viniwenz/emnist-word-recognizer --type space --sdk gradio --public
+  --flavor zero-a10g`. Conferir com `hf spaces info` antes de assumir que existe.
+- Teste anônimo pela API: `gradio_client.Client(space, token=False)` chamando
+  `/recognize_canvas` com `{"background", "layers", "composite"}` (arquivos via `handle_file`).
 - Plano B se o HF fechar a brecha do ZeroGPU: Static Space com canvas JS + `onnxruntime-web`.
 
 ## Armadilhas conhecidas

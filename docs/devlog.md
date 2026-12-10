@@ -271,3 +271,21 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
   clara que o threshold não pegaria. A espessura não importa tanto, porque o pré-processamento
   normaliza o traço (entrada 21).
 - Testado desenhando à mão: funcionou bem.
+
+---
+
+## 2026-12-10. Fase 8: deploy
+
+### 25. O Space recebe uma pasta montada, não o repositório
+- **Decisão:** `scripts/build_space.py` monta `build/space/` com uma lista fechada de arquivos
+  (app, 5 módulos de inferência, `model.onnx`, `classes.json`, `requirements.txt`, README com
+  frontmatter, `.gitattributes`), e `make deploy` sobe essa pasta com `hf upload --delete="*"`.
+- **Por quê:** o Space não precisa de TensorFlow nem dos módulos de treino. Com a lista fechada,
+  a fronteira treino/inferência vale também no deploy. O teste importa a app a partir da cópia
+  montada e falha se o `emnist_ocr` vier do ambiente local ou se o TensorFlow for carregado.
+- **Aprendizado:** o primeiro build quebrou porque o Python padrão do Space é 3.10 e o
+  `onnxruntime` 1.32 exige 3.11 ou mais. O frontmatter agora fixa `python_version: "3.12"`.
+  Antes disso, o Space tinha sumido da conta e foi recriado. Conferir com `hf spaces info`
+  antes de assumir que um recurso externo continua lá.
+- Teste sem login: pela API (`gradio_client` com `token=False`, a palavra "CASA" voltou como
+  `casa`) e desenhando à mão numa aba anônima.
