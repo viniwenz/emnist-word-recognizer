@@ -1,0 +1,19 @@
+docs/devlog.md
+  s_acd9e450cacd59::t_c7fca709be47ad 292-315
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d747d683222cd82684db4fddf05b3ea1ff45226e",
+  "prompts": {},
+  "sessions": {
+    "s_acd9e450cacd59": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b07c81d2-325e-4802-b2f7-f4cab8d2024d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <vinicius.w.s@hotmail.com>"
+    }
+  }
+}
