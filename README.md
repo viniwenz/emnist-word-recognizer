@@ -5,7 +5,7 @@ Escreva uma palavra à mão e uma CNN treinada no EMNIST a lê, letra por letra.
 **[Testar a app no Hugging Face Spaces](https://huggingface.co/spaces/viniwenz/emnist-word-recognizer)**
 (público, sem login)
 
-<!-- GIF da app: docs/demo.gif -->
+![App reconhecendo uma palavra escrita à mão](docs/demo.png)
 
 Desafio Final do Bootcamp Arquiteto de Deep Learning (XP Educação, Prof. Pedro Calais): uma
 prova de conceito que cobre o ciclo completo, de treino e avaliação a inferência, interface e

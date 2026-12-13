@@ -64,5 +64,5 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 ## Fase 9. Entrega
 - [x] README: objetivo, resultados, como reproduzir, links (GitHub, Space)
 - [x] Notebook executado do zero com outputs salvos (links, `RETRAIN`, conclusão)
-- [ ] GIF da app
+- [x] Print da app no README (`docs/demo.png`)
 - [x] Checklist do enunciado revisado
