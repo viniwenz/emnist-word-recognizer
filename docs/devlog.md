@@ -289,3 +289,27 @@ Formato de cada entrada: contexto, decisão, por quê, aprendizado.
   antes de assumir que um recurso externo continua lá.
 - Teste sem login: pela API (`gradio_client` com `token=False`, a palavra "CASA" voltou como
   `casa`) e desenhando à mão numa aba anônima.
+
+---
+
+## 2026-12-13. Fase 9: entrega
+
+### 26. O notebook é a única peça de código que o professor recebe
+- **Contexto:** a entrega é o `.ipynb` e o link do Space. O treino rodava fora do notebook
+  (`make train`) e o notebook só carregava os arquivos gravados, então quem abrisse só o
+  notebook não via o treino.
+- **Decisão:** uma célula `RETRAIN = False` na seção 2.2 (e outra na 4.3). Com `True`, o notebook
+  treina, avalia e exporta chamando as mesmas funções dos alvos do `make`.
+- **Por quê:** o treino fica visível na entrega sem custar ~35 min a cada reexecução, e não
+  existe uma segunda cópia da lógica de treino.
+- O notebook também ganhou os links do Space e do GitHub no topo e uma conclusão (seção 6).
+
+### 27. Explicar onde o pipeline se afasta do snippet do enunciado
+- **Contexto:** o enunciado sugere blur + Otsu e `cv2.resize(letra, (28, 28))`. O pipeline usa
+  threshold fixo, une caixas sobrepostas, filtra ruído e redimensiona mantendo a proporção.
+- **Decisão:** a seção 5.4 lista as quatro diferenças e o porquê de cada uma.
+- **Por quê:** quem corrige compara com o snippet; sem a explicação, uma escolha deliberada
+  parece um desvio. O Otsu, em especial, pode escolher um corte arbitrário num canvas quase
+  vazio, e o threshold fixo não, porque o canvas é sempre tinta preta em fundo branco.
+- **Aprendizado:** o GIF da app estava no plano mas não era requisito; o enunciado pede só o
+  notebook e o link do Space. Ficou um print no README.

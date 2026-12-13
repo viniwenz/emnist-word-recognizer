@@ -62,7 +62,7 @@ Fases do projeto. Marcar `[x]` ao concluir. Contexto e regras em `CLAUDE.md`.
 - [x] GitHub Action de deploy com secret `HF_TOKEN`
 
 ## Fase 9. Entrega
-- [ ] README: objetivo, resultados, como reproduzir, links (GitHub, Space)
-- [ ] Notebook executado do zero com outputs salvos
-- [ ] GIF da app
-- [ ] Checklist do enunciado revisado
+- [x] README: objetivo, resultados, como reproduzir, links (GitHub, Space)
+- [x] Notebook executado do zero com outputs salvos (links, `RETRAIN`, conclusão)
+- [x] Print da app no README (`docs/demo.png`)
+- [x] Checklist do enunciado revisado
