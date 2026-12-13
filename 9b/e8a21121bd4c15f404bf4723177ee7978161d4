@@ -1,0 +1,21 @@
+README.md
+  s_acd9e450cacd59::t_d4f4fcb3314f3d 8
+PLAN.md
+  s_acd9e450cacd59::t_3e0bf4df119e84 67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9be8a21121bd4c15f404bf4723177ee7978161d4",
+  "prompts": {},
+  "sessions": {
+    "s_acd9e450cacd59": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b07c81d2-325e-4802-b2f7-f4cab8d2024d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "viniwenz <vinicius.w.s@hotmail.com>"
+    }
+  }
+}
